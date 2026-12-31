@@ -94,10 +94,13 @@ async function handleIncoming(client, event) {
   const text = (msg.text || "").trim();
   if (!text) return;
 
-  const sender = event.sender ?? (await event.getSender().catch(() => undefined));
+  const sender =
+    typeof msg.getSender === "function"
+      ? await msg.getSender().catch(() => undefined)
+      : undefined;
   if (sender?.bot) return;
 
-  const senderId = String(event.senderId ?? msg.senderId ?? "");
+  const senderId = String(msg.senderId ?? "");
   if (!senderId) return;
   if (repliedSenders.has(senderId) || pendingSenders.has(senderId)) return;
 
