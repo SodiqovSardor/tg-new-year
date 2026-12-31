@@ -11,4 +11,8 @@ export const CONFIG = {
     // "@friend_username",
     // "-1001234567890",
   ],
+  // Groq auto-reply to New Year greetings in private DMs
+  autoReplyEnabled: true,
+  // false = test now, true = only trigger after targetDate
+  autoReplyOnlyAfterMidnight: false,
 };
